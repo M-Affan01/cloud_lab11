@@ -31,7 +31,6 @@ pipeline {
                 '''
             }
         }
-
         stage('Code Quality') {
             steps {
                 echo 'Checking Docker image...'
