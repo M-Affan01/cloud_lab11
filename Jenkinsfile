@@ -30,7 +30,7 @@ pipeline {
 
                     echo "Program output: \$OUTPUT"
 
-                    echo "\$OUTPUT" | grep -q "Hello, World - for jenkins- for example-333"
+                    echo "\$OUTPUT" | grep -q "Hello, World - for jenkins- 23fa-003-se"
                 """
             }
         }
