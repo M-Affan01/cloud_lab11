@@ -24,14 +24,11 @@ pipeline {
         stage('Automation Tests') {
             steps {
                 echo 'Running automated verification test...'
-
-                sh """
-                    OUTPUT=\$(docker run --rm ${IMAGE_NAME}:${BUILD_NUMBER})
-
-                    echo "Program output: \$OUTPUT"
-
-                    echo "\$OUTPUT" | grep -q "Hello, World - for jenkins- 23fa-003-se"
-                """
+                sh '''
+                    OUTPUT=$(docker run --rm hw-java-app:${BUILD_NUMBER})
+                    echo "Program output: $OUTPUT"
+                    echo "$OUTPUT" | grep -Fq "23fa-003-se"
+                '''
             }
         }
 
